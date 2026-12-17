@@ -1,0 +1,61 @@
+DIM LghFile AS Message;
+DIM LghPos AS Integer;
+DIM LghNext AS Integer;
+DIM LghIndex AS Integer;
+DIM LghPens AS Integer;
+DIM LghStart AS Integer;
+DIM LghLength AS Integer;
+
+LghFile = "D:\LGHTrend\Runtime\request_points.txt";
+LghStart = Trend1.ChartStart;
+LghLength = Trend1.ChartLength;
+LghPens = 0;
+LghPos = 0;
+
+IF (LghStart > 0) AND (LghLength > 0) THEN
+    LghLine = "@START=" + StringFromIntg(LghStart, 10);
+    LghPos = FileWriteMessage(LghFile, 0, LghLine, 1);
+    IF LghPos > 0 THEN
+        LghLine = "@LENGTH=" + StringFromIntg(LghLength, 10);
+        LghNext = FileWriteMessage(LghFile, LghPos, LghLine, 1);
+        IF LghNext > LghPos THEN
+            LghPos = LghNext;
+        ELSE
+            LghPos = 0;
+        ENDIF;
+    ENDIF;
+
+    IF LghPos > 0 THEN
+        FOR LghIndex = 1 TO 8
+            LghLine = HTGetPenName("Trend1", Trend1.UpdateCount, LghIndex);
+            IF LghLine <> "" THEN
+                LghNext = FileWriteMessage(LghFile, LghPos, LghLine, 1);
+                IF LghNext > LghPos THEN
+                    LghPos = LghNext;
+                    LghPens = LghPens + 1;
+                ELSE
+                    LghPos = 0;
+                    EXIT FOR;
+                ENDIF;
+            ENDIF;
+        NEXT;
+    ENDIF;
+
+    IF LghPos > 0 THEN
+        LghLine = "END";
+        LghNext = FileWriteMessage(LghFile, LghPos, LghLine, 1);
+        IF LghNext > LghPos THEN
+            IF LghPens > 0 THEN
+                StartApp "D:\LGHTrend\trend.exe";
+            ELSE
+                LogMessage("LGH: no assigned pens");
+            ENDIF;
+        ELSE
+            LogMessage("LGH: cannot finish request");
+        ENDIF;
+    ELSE
+        LogMessage("LGH: request write failed");
+    ENDIF;
+ELSE
+    LogMessage("LGH: invalid chart time");
+ENDIF;

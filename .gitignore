@@ -1,0 +1,26 @@
+# Rust build output and local test artifacts
+/target/
+/build.log
+*.log
+**/__pycache__/
+*.py[cod]
+
+# InTouch data and local configuration
+*.lgh
+*.idx
+config.toml
+Runtime/request_points.txt
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Editors and OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

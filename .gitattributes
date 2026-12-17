@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.lgh binary
+*.idx binary
+*.exe binary
+*.dll binary
+*.sqlite binary
