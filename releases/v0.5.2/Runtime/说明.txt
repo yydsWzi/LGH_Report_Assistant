@@ -1,0 +1,1 @@
+由 WindowViewer 写入 request_points.txt。首次使用请确认本目录可写，且工程设置中的运行点表指向这个文件。

@@ -9,7 +9,7 @@
 *.lgh
 *.idx
 config.toml
-Runtime/request_points.txt
+**/Runtime/request_points.txt
 *.sqlite-wal
 *.sqlite-shm
 .env
@@ -24,3 +24,9 @@ Runtime/request_points.txt
 .idea/
 Thumbs.db
 Desktop.ini
+
+# Local installer extras
+/releases/*/vcruntime140.dll
+/releases/*/InTouch/
+/releases/*/预览/
+/releases/*/使用说明.md

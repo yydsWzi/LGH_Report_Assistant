@@ -1,0 +1,4 @@
+project_directory = "D:\\Plant\\InTouch"
+history_directory = "D:\\Plant\\History"
+runtime_point_file = "D:\\LGHTrend\\Runtime\\request_points.txt"
+dataset_directory = "D:\\LGHTrend\\Reports"

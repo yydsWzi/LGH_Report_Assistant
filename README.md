@@ -4,6 +4,14 @@
 
 本仓库保存 Rust 源码、InTouch 接入说明、测试脚本和正式发行的 Windows x64 EXE。构建缓存和现场历史文件仅保留在本地。
 
+## 仓库目录
+
+- src/ 保存 Rust 源码。
+- tests/ 保存测试脚本，测试输出写入 target/。
+- integration/ 保存 InTouch 接入说明和通用点表样例。
+- releases/v0.5.2/ 保存当前 Windows 发行入口、启动脚本和模拟数据库。
+- Cargo.toml、Cargo.lock 与 build.bat 位于根目录。
+
 ## 从源码构建
 
 在 Windows 10/11 x64 上安装 stable Rust MSVC 工具链和 Visual Studio C++ Build Tools，然后运行：
@@ -23,15 +31,15 @@
 - [lgh-report-assistant.exe](releases/v0.5.2/lgh-report-assistant.exe) 用于选点、查看趋势和制表。
 - [trend.exe](releases/v0.5.2/trend.exe) 用于从 InTouch 启动，自动读取已配置的运行点表。请保留文件名。
 
-两个入口使用同一份已构建的程序。如果系统提示缺少 `VCRUNTIME140.dll`，请使用完整发行包中附带的运行库，或安装 Visual C++ x64 运行库。下面的演示步骤需要完整发行包。
+两个入口使用同一份已构建的程序。如果系统提示缺少 `VCRUNTIME140.dll`，请使用本机完整发行目录附带的运行库，或安装 Visual C++ x64 运行库。
 
 ## 发行包快速体验
 
-先解压整个目录。双击 demo.bat 会打开自带的 demo.sqlite。选“折线”，在 2026-09-02 00:00:04 附近单击，可见 PUMP_A_FLOW 峰值 95。将显示间隔改成 120 秒重新查询，峰值仍保留。点击“报表与数据 → 点位统计”，可核对三个点位共 2,520 条原始样本。
+在发行目录双击 demo.bat，即可打开随附的模拟数据库 demo.sqlite。选“折线”，在 2026-09-02 00:00:04 附近单击，可见 PUMP_A_FLOW 峰值 95。将显示间隔改成 120 秒重新查询，峰值仍保留。点击“报表与数据 → 点位统计”，可核对三个点位共 2,520 条原始样本。
 
 - lgh-report-assistant.exe 用于日常选点、设置和制表。首次无工程时进入工程设置，已有工程时默认显示记录曲线的标签。普通启动不会自动套用上次按钮写入的时段。
 - trend.exe 用于从 InTouch 启动，自动读取运行点表并查询。它和主程序是同一份二进制，按文件名区分启动方式，请保留原名。trend.bat 使用主程序加 --trend 参数，效果相同。每次启动独立运行，可分别关闭。
-- 运行不需要浏览器、Python、Rust 工具链或数据库客户端。保留随附的 x64 vcruntime140.dll。此版面向 Windows 10/11 x64 桌面环境。关于页含 Slint 组件信息，参见 [Slint 桌面许可](https://www.slint.dev/legal/royalty-free/)。
+- 运行不需要浏览器、Python、Rust 工具链或数据库客户端。系统需要 Visual C++ x64 运行库。此版面向 Windows 10/11 x64 桌面环境。关于页含 Slint 组件信息，参见 [Slint 桌面许可](https://www.slint.dev/legal/royalty-free/)。
 
 ## 连接本机工程
 
