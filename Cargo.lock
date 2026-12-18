@@ -2176,13 +2176,14 @@ dependencies = [
 
 [[package]]
 name = "lgh-report-assistant"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "rfd",
  "rusqlite",
  "serde_json",
  "slint",
  "tiny-skia 0.11.4",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

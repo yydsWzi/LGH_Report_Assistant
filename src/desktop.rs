@@ -38,19 +38,20 @@ fn fail(ui: &Desk, e: String) {
     ui.set_follow(false);
     ui.set_status(format!("提示   ·   {e}").into());
 }
-fn output(ui: &Desk) -> PathBuf {
-    if ui.get_output().trim().is_empty() {
-        app_data_dir().join("datasets")
-    } else {
-        PathBuf::from(ui.get_output().trim())
+fn output(ui: &Desk) -> Res<PathBuf> {
+    let configured = ui.get_output();
+    let path = report_output::resolve(configured.trim())?;
+    if configured.trim().is_empty() {
+        ui.set_output(path.to_string_lossy().as_ref().into());
     }
+    Ok(path)
 }
 fn save(ui: &Desk) -> Res {
     save_config(
         ui.get_project().trim(),
         ui.get_history().trim(),
         ui.get_points().trim(),
-        &output(ui).to_string_lossy(),
+        &output(ui)?.to_string_lossy(),
     )
     .map_err(|e| e.to_string())
 }
@@ -987,7 +988,7 @@ impl State {
                     return Err("结束时间必须晚于开始时间".into());
                 }
                 let dir = ui.get_history().to_string();
-                let out = output(ui);
+                let out = output(ui)?;
                 let step = interval(ui)?;
                 return self.spawn(ui, "生成数据集", move |app| {
                     let files = report_files(dir.trim(), first, last)?;
@@ -1019,7 +1020,7 @@ impl State {
                 let (a, b) = times(ui)?;
                 let step = interval(ui)?;
                 let path = db.path.clone();
-                let out = output(ui);
+                let out = output(ui)?;
                 if a < db.a || b > db.b {
                     return Err("导出时间应在当前数据集范围内".into());
                 }
@@ -1084,6 +1085,10 @@ pub fn run() -> Result<(), slint::PlatformError> {
     ui.set_history(history.into());
     ui.set_points(points.into());
     ui.set_output(dir.into());
+    if ui.get_output().trim().is_empty() {
+        // If Windows cannot provide a default, the settings field stays editable.
+        let _ = output(&ui);
+    }
     set_time(&ui, now() - 3600 * SEC, now());
     ui.set_tab(3);
     let (tx, rx) = mpsc::channel();

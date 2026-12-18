@@ -54,7 +54,8 @@ component Col inherits Label {
     horizontal-alignment:right; font-size:13px; width:86px;
 }
 export component Desk inherits Window {
-    title:"LGH 历史趋势与报表   ·   0.5.2";
+    title:"LGH 历史趋势与报表   ·   0.5.3";
+    icon:@image-url("../assets/app-icon.png");
     preferred-width:1340px;preferred-height:850px;min-width:1040px;min-height:680px;
     default-font-family:"Microsoft YaHei UI";default-font-size:14px;
     background:#eef3f5;
@@ -312,7 +313,7 @@ export component Desk inherits Window {
                 Field {title:"InTouch 工程目录    /    只读复制 tagname.x";value <=> root.project;pick=>{root.action("pick-project");}}
                 Field {title:"历史目录    /    每日 LGH 文件";value <=> root.history;pick=>{root.action("pick-history");}}
                 Field {title:"运行点表    /    InTouch 按钮写入的 TXT 或 CSV";value <=> root.points;pick=>{root.action("pick-points");}}
-                Field {title:"报表输出目录    /    SQLite 和 CSV";value <=> root.output;pick=>{root.action("pick-output");}}
+                Field {title:"报表输出目录    /    SQLite 和 CSV";hint:"无法初始化默认目录时，请手动填写或浏览";value <=> root.output;pick=>{root.action("pick-output");}}
                 HorizontalLayout {spacing:8px;height:36px;
                     Cmd {caption:"保存并读取工程";primary:true;blocked:root.busy;fire=>{root.action("save");}}
                     Cmd {caption:"打开已有数据集";blocked:root.busy;fire=>{root.action("pick-db");}}
@@ -325,7 +326,7 @@ export component Desk inherits Window {
         }
         if root.tab==4:Rectangle {
             VerticalLayout {padding:42px;spacing:18px;
-                Text {text:"LGH 历史趋势与报表    /    0.5.2";color:#153945;font-size:25px;font-weight:700;height:40px;}
+                Text {text:"LGH 历史趋势与报表    /    0.5.3";color:#153945;font-size:25px;font-weight:700;height:40px;}
                 Label {text:"Windows 桌面版    ·    Rust  /  Slint  /  tiny-skia  /  SQLite";height:26px;}
                 Label {text:"本机历史查询，时间按 UTC+8 显示。均值按实际样本数计算。图中仅显示各时间段的首尾及极值。";height:24px;}
                 // Keep the fixed-size attribution from limiting the whole page width.
@@ -340,7 +341,7 @@ export component Desk inherits Window {
             HorizontalLayout {padding-left:17px;padding-right:16px;spacing:12px;
                 Label {text:root.status;color:#1c4858;wrap:word-wrap;horizontal-stretch:1;}
                 if root.running:Cmd {caption:"停止查询";fire=>{root.action("stop");}}
-                Label {text:"本机运行    /    v0.5.2";color:#587381;width:160px;horizontal-alignment:right;}
+                Label {text:"本机运行    /    v0.5.3";color:#587381;width:160px;horizontal-alignment:right;}
             }
         }
     }

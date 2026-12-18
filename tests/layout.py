@@ -4,7 +4,7 @@ import sqlite3,os,subprocess,tempfile,concurrent.futures,sys
 base=Path(tempfile.mkdtemp(prefix='layout-',dir='target')).resolve()
 exe=Path(os.getenv("LGH_TEST_BIN","target/release/lgh-report-assistant.exe")).resolve()
 assert b'LGH_UI_SMOKE' in exe.read_bytes()
-demo=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parents[1] / 'releases' / 'v0.5.2' / 'demo.sqlite').resolve()
+demo=Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parents[1] / 'releases' / 'v0.5.3' / 'demo.sqlite').resolve()
 assert demo.is_file()
 with sqlite3.connect(demo.as_uri()+'?mode=ro', uri=True) as db:
     expected_pens = db.execute('select count(*) from tags').fetchone()[0]

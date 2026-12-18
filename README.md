@@ -1,4 +1,6 @@
-# LGH 历史趋势与报表 0.5.2　Windows x64
+# LGH 历史趋势与报表 0.5.3　Windows x64
+
+![LGH 历史趋势与报表发布封面](assets/release-cover.png)
 
 本项目当前面向 **InTouch 单机版**，从本机每日 `.lgh` 文件读取历史曲线。报警和事件数据不在本程序处理范围内。平台版曲线与报表需要后续接入平台 SQL 数据源。
 
@@ -9,7 +11,7 @@
 - src/ 保存 Rust 源码。
 - tests/ 保存测试脚本，测试输出写入 target/。
 - integration/ 保存 InTouch 接入说明和通用点表样例。
-- releases/v0.5.2/ 保存当前 Windows 发行入口、启动脚本和模拟数据库。
+- releases/v0.5.3/ 保存当前 Windows 发行入口、启动脚本和模拟数据库。
 - Cargo.toml、Cargo.lock 与 build.bat 位于根目录。
 
 ## 从源码构建
@@ -22,14 +24,14 @@
 
 生成的程序位于 `target\release\lgh-report-assistant.exe`。脚本优先使用 `D:\DevEnv` 中的本地工具链，也支持标准用户 Rust 安装和 Visual Studio 安装。运行发行包时请使用发布目录中的文件和说明。
 
-## 0.5.2 更新
+## 0.5.3 更新
 
-修复小窗口下多条曲线挤压底部操作按钮的问题。曲线列表随可用高度缩放，滚动列表可查看其余点位。保留上一版点击“关于”后窗口宽度稳定的修复。
+首次使用时自动初始化报表输出目录，已保存的路径继续沿用。恢复原版标题栏的蓝色羽毛笔图标，应用于 Windows 程序图标和窗口。
 
-## v0.5.2 Windows x64 下载
+## v0.5.3 Windows x64 下载
 
-- [lgh-report-assistant.exe](releases/v0.5.2/lgh-report-assistant.exe) 用于选点、查看趋势和制表。
-- [trend.exe](releases/v0.5.2/trend.exe) 用于从 InTouch 启动，自动读取已配置的运行点表。请保留文件名。
+- [lgh-report-assistant.exe](releases/v0.5.3/lgh-report-assistant.exe) 用于选点、查看趋势和制表。
+- [trend.exe](releases/v0.5.3/trend.exe) 用于从 InTouch 启动，自动读取已配置的运行点表。请保留文件名。
 
 两个入口使用同一份已构建的程序。如果系统提示缺少 `VCRUNTIME140.dll`，请使用本机完整发行目录附带的运行库，或安装 Visual C++ x64 运行库。
 
@@ -50,7 +52,7 @@
 | InTouch 工程目录 | 包含 tagname.x 的目录，或其下有 tag\tagname.x 的工程根目录。程序复制字典到临时目录后解析，不写回工程。当前识别按已提供的文件结构实现。 |
 | 历史目录 | 每日 LGH 所在目录，例如 D:\Plant\History。按日期查找 YYMMDD00.lgh、YYYYMMDD.lgh、YYMMDD.lgh。每个自然日读取匹配的第一份文件，缺日会提示。 |
 | 运行点表 | 按钮写入的文件，默认位于程序旁 Runtime\request_points.txt。保存过的旧路径优先。 |
-| 报表输出目录 | 可写目录，建议与历史文件分开。 |
+| 报表输出目录 | 未配置时默认使用 D:\Report，目录不存在时自动创建。没有 D 盘时使用当前 Windows 用户的文档目录。若无法初始化，请手动填写或浏览选择可写目录。 |
 
 设置按 Windows 账户存于 %LOCALAPPDATA%\LGH_Report_Assistant\config.toml，与 0.4 共用。关闭程序后也能参照 config.example.toml 手动编辑。移动程序后请同步检查运行点表路径。点位模板可以在字典页导入及保存，兼容 TXT 与 CSV 首列。读取运行点表将替换选点。
 

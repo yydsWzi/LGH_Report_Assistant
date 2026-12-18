@@ -1,4 +1,5 @@
 project_directory = "D:\\Plant\\InTouch"
 history_directory = "D:\\Plant\\History"
 runtime_point_file = "D:\\LGHTrend\\Runtime\\request_points.txt"
-dataset_directory = "D:\\LGHTrend\\Reports"
+# 留空时自动使用 D:\Report，没有 D 盘时使用当前用户的文档目录。
+dataset_directory = ""

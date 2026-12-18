@@ -1,6 +1,7 @@
 #![cfg_attr(not(test), windows_subsystem = "windows")]
 mod chart;
 mod desktop;
+mod report_output;
 #[cfg(feature = "ui-test")]
 mod smoke;
 mod trend;
@@ -133,17 +134,12 @@ fn app_data_dir() -> PathBuf {
 fn load_config() -> (String, String, String, String) {
     let path = app_data_dir().join("config.toml");
     let Ok(text) = fs::read_to_string(path) else {
-        return (
-            String::new(),
-            String::new(),
-            String::new(),
-            app_data_dir().join("datasets").display().to_string(),
-        );
+        return (String::new(), String::new(), String::new(), String::new());
     };
     let mut project = String::new();
     let mut history = String::new();
     let mut runtime_point_file = String::new();
-    let mut dataset_dir = app_data_dir().join("datasets").display().to_string();
+    let mut dataset_dir = String::new();
     for line in text.trim_start_matches('\u{feff}').lines() {
         if let Some((key, value)) = line.split_once('=') {
             let value = value.trim().trim_matches('"').replace("\\\\", "\\");
